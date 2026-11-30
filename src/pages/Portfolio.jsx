@@ -15,17 +15,17 @@ import {
 } from "lucide-react";
 
 const investmentTypes = [
-  { name: "NeuralCore AI", icon: Brain, description: "Artificial intelligence, automation and robotics." },
-  { name: "AstroNova Space", icon: Satellite, description: "Space exploration, satellites and orbital technology." },
-  { name: "VoltEdge Mobility", icon: Car, description: "Electric vehicles, batteries and autonomous mobility." },
-  { name: "SolarNexus Energy", icon: Sun, description: "Solar power, renewable energy and energy storage." },
-  { name: "QuantumGrid Infrastructure", icon: Database, description: "Cloud computing, digital networks and connectivity." },
+  { name: "NeuralCore AI", price: 500, icon: Brain, description: "Artificial intelligence, automation and robotics." },
+  { name: "AstroNova Space", price: 2500, icon: Satellite, description: "Space exploration, satellites and orbital technology." },
+  { name: "VoltEdge Mobility", price: 5000, icon: Car, description: "Electric vehicles, batteries and autonomous mobility." },
+  { name: "SolarNexus Energy", price: 10000, icon: Sun, description: "Solar power, renewable energy and energy storage." },
+  { name: "QuantumGrid Infrastructure", price: 50000, icon: Database, description: "Cloud computing, digital networks and connectivity." },
 ];
 
 export default function Portfolio() {
   const navigate = useNavigate();
   const [selected, setSelected] = useState(investmentTypes[0].name);
-  const [amount, setAmount] = useState("");
+  const [amount, setAmount] = useState(String(investmentTypes[0].price));
   const [requests, setRequests] = useState([]);
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
@@ -138,10 +138,11 @@ export default function Portfolio() {
                 className={`investment-type-card ${
                   selected === item.name ? "selected" : ""
                 }`}
-                onClick={() => setSelected(item.name)}
+                onClick={() => { setSelected(item.name); setAmount(String(item.price)); }}
               >
                 <Icon size={27} />
                 <strong>{item.name}</strong>
+                <strong>${item.price.toLocaleString("en-US")} USD</strong>
                 <span>{item.description}</span>
               </button>
             );
