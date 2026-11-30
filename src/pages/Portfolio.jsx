@@ -111,7 +111,7 @@ export default function Portfolio() {
     <main className="markets-page investment-page">
       <header className="markets-header">
         <div>
-          <span className="section-label">STARLINK INVESTMENTS</span>
+          <span className="section-label">SPACEX FINANCE INVESTMENTS</span>
           <h1>Investment Opportunities</h1>
           <p>Explore technology investment categories and submit a request.</p>
         </div>

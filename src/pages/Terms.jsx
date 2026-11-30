@@ -8,7 +8,7 @@ export default function Terms() {
       <header className="about-nav">
         <Link to="/" className="brand">
           <span className="brand-icon">S</span>
-          STARLINK<span className="brand-light">.</span>
+          SPACEX FINANCE<span className="brand-light">.</span>
         </Link>
         <Link to="/" className="about-back">
           <ArrowLeft size={17} /> Back Home
@@ -20,7 +20,7 @@ export default function Terms() {
         <h1>Terms & Conditions</h1>
         <p>
           These terms describe the conditions for accessing and
-          using the independent Starlink platform.
+          using the independent SPACEX FINANCE platform.
         </p>
       </section>
 
@@ -42,7 +42,7 @@ export default function Terms() {
 
         <h2>3. Platform Services</h2>
         <p>
-          Starlink provides cryptocurrency market information,
+          SPACEX FINANCE provides cryptocurrency market information,
           historical charts, account interfaces and request
           management tools. Market information is supplied by
           third-party providers and may be delayed. Features may
@@ -98,9 +98,9 @@ export default function Terms() {
 
         <h2>10. Independent Project</h2>
         <p>
-          Starlink is an independent project and is not affiliated
+          SPACEX FINANCE is an independent project and is not affiliated
           with, endorsed by or connected to SpaceX, Elon Musk,
-          Tesla or the Starlink telecommunications service.
+          Tesla or the SPACEX FINANCE telecommunications service.
         </p>
 
         <h2>11. Contact</h2>
@@ -117,7 +117,7 @@ export default function Terms() {
       </section>
 
       <footer className="about-footer">
-        © {new Date().getFullYear()} Starlink. Independent project.
+        © {new Date().getFullYear()} SPACEX FINANCE. Independent project.
       </footer>
     </main>
   );

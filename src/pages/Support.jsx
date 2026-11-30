@@ -77,7 +77,7 @@ setLoading(false);
   return (
     <main className="dashboard-page">
       <aside className="dashboard-sidebar">
-        <Link to="/dashboard" className="dashboard-brand">STARLINK</Link>
+        <Link to="/dashboard" className="dashboard-brand">SPACEX FINANCE</Link>
         <nav>
           <Link to="/dashboard"><ArrowLeft size={18} /> Dashboard</Link>
           <Link to="/support" className="active"><LifeBuoy size={18} /> Support Center</Link>

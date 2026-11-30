@@ -47,11 +47,11 @@ export default function Register() {
     <main className="auth-page">
       <div className="auth-card">
         <Link to="/" className="auth-brand">
-          STARLINK
+          SPACEX FINANCE
         </Link>
 
         <h1>Create account</h1>
-        <p>Register to access the Starlink platform.</p>
+        <p>Register to access the SPACEX FINANCE platform.</p>
 
         <form onSubmit={handleRegister}>
           <label>Full name</label>

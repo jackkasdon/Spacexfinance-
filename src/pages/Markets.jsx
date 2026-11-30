@@ -191,7 +191,7 @@ export default function Markets() {
     <main className="markets-page">
       <header className="markets-header">
         <div>
-          <span className="section-label">STARLINK MARKETS</span>
+          <span className="section-label">SPACEX FINANCE MARKETS</span>
           <h1>Market Overview</h1>
           <p>Explore cryptocurrency prices and market charts.</p>
         </div>

@@ -14,7 +14,7 @@ export default function About() {
       <header className="about-nav">
         <Link to="/" className="brand">
           <span className="brand-icon">S</span>
-          STARLINK<span className="brand-light">.</span>
+          SPACEX FINANCE<span className="brand-light">.</span>
         </Link>
 
         <Link to="/" className="about-back">
@@ -30,7 +30,7 @@ export default function About() {
         </h1>
 
         <p>
-          Starlink is an independent digital platform providing
+          SPACEX FINANCE is an independent digital platform providing
           cryptocurrency market information, account tools and
           investment request management.
         </p>
@@ -41,7 +41,7 @@ export default function About() {
           <Info size={28} />
           <h2>Who We Are</h2>
           <p>
-            Starlink is an independently developed financial
+            SPACEX FINANCE is an independently developed financial
             technology project focused on accessible market
             information and digital account tools.
           </p>
@@ -86,9 +86,9 @@ export default function About() {
         <h2>Important Information</h2>
 
         <p>
-          Starlink is an independent project and is not
+          SPACEX FINANCE is an independent project and is not
           affiliated with, endorsed by, or connected to
-          SpaceX, Elon Musk, Tesla or the Starlink
+          SpaceX, Elon Musk, Tesla or the SPACEX FINANCE
           telecommunications service.
         </p>
 
@@ -108,7 +108,7 @@ export default function About() {
       </section>
 
       <footer className="about-footer">
-        © {new Date().getFullYear()} Starlink. Independent project.
+        © {new Date().getFullYear()} SPACEX FINANCE. Independent project.
       </footer>
     </main>
   );

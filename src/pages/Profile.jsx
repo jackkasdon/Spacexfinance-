@@ -123,7 +123,7 @@ export default function Profile() {
     <main className="dashboard-page">
       <aside className="dashboard-sidebar">
         <Link to="/dashboard" className="dashboard-brand">
-          STARLINK
+          SPACEX FINANCE
         </Link>
 
         <nav>

@@ -7,7 +7,7 @@ export default function Privacy() {
       <header className="about-nav">
         <Link to="/" className="brand">
           <span className="brand-icon">S</span>
-          STARLINK<span className="brand-light">.</span>
+          SPACEX FINANCE<span className="brand-light">.</span>
         </Link>
         <Link to="/" className="about-back">
           <ArrowLeft size={17} /> Back Home
@@ -18,7 +18,7 @@ export default function Privacy() {
         <span className="about-eyebrow">PRIVACY & DATA</span>
         <h1>Privacy Policy</h1>
         <p>
-          This policy explains how the Starlink platform handles
+          This policy explains how the SPACEX FINANCE platform handles
           information when you use its website and services.
         </p>
       </section>
@@ -87,7 +87,7 @@ export default function Privacy() {
         <h2>9. Contact</h2>
         <p>
           For privacy questions, use the Support Center available
-          through your Starlink account.
+          through your SPACEX FINANCE account.
         </p>
 
         <p>
@@ -99,7 +99,7 @@ export default function Privacy() {
       </section>
 
       <footer className="about-footer">
-        © {new Date().getFullYear()} Starlink. Independent project.
+        © {new Date().getFullYear()} SPACEX FINANCE. Independent project.
       </footer>
     </main>
   );

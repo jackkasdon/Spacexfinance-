@@ -55,7 +55,7 @@ export default function Login() {
     <main className="auth-page">
       <div className="auth-card">
         <Link to="/" className="auth-brand">
-          STARLINK
+          SPACEX FINANCE
         </Link>
 
         <h1>Welcome back</h1>

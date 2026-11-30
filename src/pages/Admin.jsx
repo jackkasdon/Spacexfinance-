@@ -189,7 +189,7 @@ if (activityError) {
       <header className="admin-header">
         <div>
           <ShieldCheck size={28} />
-          <h1>Starlink Admin</h1>
+          <h1>SPACEX FINANCE Admin</h1>
           <p>Deposit and withdrawal review center</p>
         </div>
 

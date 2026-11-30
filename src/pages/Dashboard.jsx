@@ -119,7 +119,7 @@ if (balanceError) {
   return (
     <main className="dashboard-page">
       <aside className="dashboard-sidebar">
-        <Link to="/" className="dashboard-brand">STARLINK</Link>
+        <Link to="/" className="dashboard-brand">SPACEX FINANCE</Link>
 
         <nav>
           <a href="#overview" className="active">

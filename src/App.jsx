@@ -95,7 +95,7 @@ useEffect(() => {
       <header className="navbar">
         <Link to="/" className="brand" onClick={closeMenu}>
           <span className="brand-icon">S</span>
-          <span>STARLINK<span className="brand-light">.</span></span>
+          <span>SPACEX FINANCE<span className="brand-light">.</span></span>
         </Link>
 
         <button
@@ -261,8 +261,6 @@ useEffect(() => {
   </div>
 
   <p className="chart-footnote">
-    Market data supplied by CoinGecko. Prices may be delayed.
-    This information is not investment advice.
   </p>
 </section>
                
@@ -296,12 +294,12 @@ useEffect(() => {
 
         <section className="about-section section" id="about">
           <div>
-            <span className="section-label">ABOUT STARLINK</span>
+            <span className="section-label">ABOUT SPACEX FINANCE</span>
             <h2>A modern approach to financial technology.</h2>
           </div>
           <div className="about-copy">
             <p>
-              Starlink is an independently developed financial-platform
+              SPACEX FINANCE is an independently developed financial-platform
               project focused on accessible market information,
               account tools and portfolio management.
             </p>
@@ -324,7 +322,7 @@ useEffect(() => {
       <footer className="footer">
         <Link to="/" className="brand">
           <span className="brand-icon">S</span>
-          <span>STARLINK<span className="brand-light">.</span></span>
+          <span>SPACEX FINANCE<span className="brand-light">.</span></span>
         </Link>
 
         <p>
@@ -344,7 +342,7 @@ useEffect(() => {
   
 
         <div className="footer-bottom">
-          © {new Date().getFullYear()} Starlink. All rights reserved.
+          © {new Date().getFullYear()} SPACEX FINANCE. All rights reserved.
         </div>
       </footer>
     </div>
