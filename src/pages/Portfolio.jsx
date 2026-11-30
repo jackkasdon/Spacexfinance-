@@ -118,12 +118,6 @@ export default function Portfolio() {
         <span className="market-demo-label">REQUEST ONLY</span>
       </header>
 
-      <div className="market-disclaimer">
-        Independent investment platform. Not affiliated with Elon Musk,
-        SpaceX, Tesla or Starlink telecommunications. These categories
-        are thematic selections only. Submitting a request does not
-        transfer funds, purchase assets or guarantee returns.
-      </div>
 
       <section className="investment-types">
         <h2>Select an investment category</h2>

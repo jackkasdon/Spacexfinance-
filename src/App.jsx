@@ -325,11 +325,6 @@ useEffect(() => {
           <span>SPACEX FINANCE<span className="brand-light">.</span></span>
         </Link>
 
-        <p>
-          An independent financial-platform project.
-          Not affiliated with SpaceX, Elon Musk or the Starlink
-          telecommunications brand.
-        </p>
 
         <div className="footer-links">
   <Link to="/about">About</Link>
