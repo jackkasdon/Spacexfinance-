@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { supabase } from "../supabase";
 import {
   Brain,
@@ -22,6 +23,7 @@ const investmentTypes = [
 ];
 
 export default function Portfolio() {
+  const navigate = useNavigate();
   const [selected, setSelected] = useState(investmentTypes[0].name);
   const [amount, setAmount] = useState("");
   const [requests, setRequests] = useState([]);
@@ -56,13 +58,8 @@ export default function Portfolio() {
 
     const numericAmount = Number(amount);
 
-    if (!Number.isFinite(numericAmount) || numericAmount <= 0) {
-      setError("Enter a valid BTC amount greater than zero.");
-      return;
-    }
-
-    if (numericAmount > 21000000) {
-      setError("Enter a valid BTC amount.");
+    if (!Number.isFinite(numericAmount) || numericAmount < 500 || numericAmount > 50000) {
+      setError("Investment amount must be between $500 and $50,000.");
       return;
     }
 
@@ -77,21 +74,29 @@ export default function Portfolio() {
       return;
     }
 
-    const { error: insertError } = await supabase
+    const { data: requestData, error: insertError } = await supabase
       .from("investment_requests")
       .insert({
         user_id: user.id,
         investment_type: selected,
-        amount_btc: numericAmount,
+        amount_btc: null,
+        amount_usd: numericAmount,
         status: "pending",
-      });
+      })
+      .select("id")
+      .single();
 
     if (insertError) {
       setError(insertError.message);
     } else {
-      setMessage("Investment request submitted for admin review.");
-      setAmount("");
       await loadRequests();
+      navigate("/deposit", {
+        state: {
+          investmentType: selected,
+          amountUsd: numericAmount,
+          investmentRequestId: requestData.id,
+        },
+      });
     }
 
     setSubmitting(false);
@@ -151,12 +156,13 @@ export default function Portfolio() {
           <label>Selected category</label>
           <input value={selected} readOnly />
 
-          <label>Amount (BTC)</label>
+          <label>Investment amount (USD)</label>
           <input
             type="number"
-            min="0.00000001"
-            step="0.00000001"
-            placeholder="Enter BTC amount"
+            min="500"
+            step="0.01"
+            max="50000"
+            placeholder="Enter amount in USD (500 - 50000)"
             value={amount}
             onChange={(e) => setAmount(e.target.value)}
             required
@@ -167,7 +173,7 @@ export default function Portfolio() {
 
           <button type="submit" disabled={submitting}>
             <Send size={18} />
-            {submitting ? "Submitting..." : "Submit Request"}
+            {submitting ? "Submitting..." : "Continue to Deposit"}
           </button>
         </form>
       </section>
@@ -183,7 +189,7 @@ export default function Portfolio() {
               <div className="market-row" key={request.id}>
                 <strong>{request.investment_type}</strong>
                 <span>
-                  {Number(request.amount_btc).toFixed(8)} BTC
+                  {request.amount_usd != null ? `${Number(request.amount_usd).toLocaleString("en-US", { minimumFractionDigits: 2 })} USD` : `${Number(request.amount_btc).toFixed(8)} BTC`}
                 </span>
                 <span>{new Date(request.created_at).toLocaleDateString()}</span>
                 <span className={`investment-status ${request.status}`}>

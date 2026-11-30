@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { useLocation } from "react-router-dom";
 import { supabase } from "../supabase";
 import { Copy, Bitcoin, Upload, Clock } from "lucide-react";
 
@@ -6,6 +7,8 @@ const BTC_ADDRESS =
   "bc1q5dcquajve5mcx5hphhnlywkkk62r9rhzzkgaq6";
 
 export default function Deposit() {
+  const location = useLocation();
+  const investment = location.state;
   const [amount, setAmount] = useState("");
   const [txid, setTxid] = useState("");
   const [file, setFile] = useState(null);
@@ -131,6 +134,20 @@ export default function Deposit() {
           Send Bitcoin to the wallet below, then submit your
           transaction details for verification.
         </p>
+
+        {investment?.investmentType && investment?.amountUsd && (
+          <div className="deposit-wallet">
+            <span>Selected investment</span>
+            <strong>{investment.investmentType}</strong>
+            <span>Requested amount</span>
+            <strong>
+              {Number(investment.amountUsd).toLocaleString("en-US", {
+                style: "currency",
+                currency: "USD",
+              })}
+            </strong>
+          </div>
+        )}
 
         <div className="deposit-wallet">
           <span>BTC receiving address</span>
