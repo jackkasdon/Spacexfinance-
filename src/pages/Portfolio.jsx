@@ -14,11 +14,11 @@ import {
 } from "lucide-react";
 
 const investmentTypes = [
-  { name: "Artificial Intelligence & Robotics", icon: Brain, description: "AI, automation and robotics technology." },
-  { name: "Space & Satellite Technology", icon: Satellite, description: "Satellite communications and space infrastructure." },
-  { name: "Electric Vehicles", icon: Car, description: "Electric mobility and battery technology." },
-  { name: "Renewable Energy", icon: Sun, description: "Solar power and energy storage." },
-  { name: "Digital Infrastructure", icon: Database, description: "Cloud computing and data infrastructure." },
+  { name: "NeuralCore AI", icon: Brain, description: "Artificial intelligence, automation and robotics." },
+  { name: "AstroNova Space", icon: Satellite, description: "Space exploration, satellites and orbital technology." },
+  { name: "VoltEdge Mobility", icon: Car, description: "Electric vehicles, batteries and autonomous mobility." },
+  { name: "SolarNexus Energy", icon: Sun, description: "Solar power, renewable energy and energy storage." },
+  { name: "QuantumGrid Infrastructure", icon: Database, description: "Cloud computing, digital networks and connectivity." },
 ];
 
 export default function Portfolio() {
