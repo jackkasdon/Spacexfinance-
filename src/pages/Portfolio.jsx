@@ -15,17 +15,53 @@ import {
 } from "lucide-react";
 
 const investmentTypes = [
-  { name: "NeuralCore AI", price: 500, icon: Brain, description: "Artificial intelligence, automation and robotics." },
-  { name: "AstroNova Space", price: 2500, icon: Satellite, description: "Space exploration, satellites and orbital technology." },
-  { name: "VoltEdge Mobility", price: 5000, icon: Car, description: "Electric vehicles, batteries and autonomous mobility." },
-  { name: "SolarNexus Energy", price: 10000, icon: Sun, description: "Solar power, renewable energy and energy storage." },
-  { name: "QuantumGrid Infrastructure", price: 50000, icon: Database, description: "Cloud computing, digital networks and connectivity." },
+  {
+    name: "NeuralCore AI",
+    min: 5000,
+    max: 10000,
+    icon: Brain,
+    description: "Artificial intelligence, automation and robotics.",
+    details: "Technology category focused on AI, automation and robotics."
+  },
+  {
+    name: "AstroNova Space",
+    min: 15000,
+    max: 25000,
+    icon: Satellite,
+    description: "Space exploration, satellites and orbital technology.",
+    details: "Technology category focused on space exploration and satellite systems."
+  },
+  {
+    name: "VoltEdge Mobility",
+    min: 30000,
+    max: 50000,
+    icon: Car,
+    description: "Electric vehicles, batteries and autonomous mobility.",
+    details: "Technology category focused on electric mobility and battery systems."
+  },
+  {
+    name: "SolarNexus Energy",
+    min: 55000,
+    max: 100000,
+    icon: Sun,
+    description: "Solar power, renewable energy and energy storage.",
+    details: "Technology category focused on renewable energy and storage."
+  },
+  {
+    name: "QuantumGrid Infrastructure",
+    min: 100000,
+    max: 250000,
+    icon: Database,
+    description: "Cloud computing, digital networks and connectivity.",
+    details: "Technology category focused on digital and computing infrastructure."
+  },
 ];
 
 export default function Portfolio() {
   const navigate = useNavigate();
   const [selected, setSelected] = useState(investmentTypes[0].name);
-  const [amount, setAmount] = useState(String(investmentTypes[0].price));
+const [expandedInvestment, setExpandedInvestment] = useState("");
+const [amount, setAmount] = useState(String(investmentTypes[0].min));
   const [requests, setRequests] = useState([]);
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
@@ -58,10 +94,21 @@ export default function Portfolio() {
 
     const numericAmount = Number(amount);
 
-    if (!Number.isFinite(numericAmount) || numericAmount < 500 || numericAmount > 50000) {
-      setError("Investment amount must be between $500 and $50,000.");
-      return;
-    }
+    const selectedInvestment = investmentTypes.find(
+  (item) => item.name === selected
+);
+
+if (
+  !selectedInvestment ||
+  !Number.isFinite(numericAmount) ||
+  numericAmount < selectedInvestment.min ||
+  numericAmount > selectedInvestment.max
+) {
+  setError(
+    `Investment amount must be between $${selectedInvestment?.min.toLocaleString()} and $${selectedInvestment?.max.toLocaleString()}.`
+  );
+  return;
+}
 
     setSubmitting(true);
 
@@ -124,31 +171,64 @@ export default function Portfolio() {
       </header>
 
 
-      <section className="investment-types">
-        <h2>Select an investment category</h2>
+     <section className="investment-types">
+  <h2>Select an investment category</h2>
 
-        <div className="investment-grid">
-          {investmentTypes.map((item) => {
-            const Icon = item.icon;
+  <div className="investment-grid">
+    {investmentTypes.map((item) => {
+      const Icon = item.icon;
+      const expanded = expandedInvestment === item.name;
 
-            return (
-              <button
-                type="button"
-                key={item.name}
-                className={`investment-type-card ${
-                  selected === item.name ? "selected" : ""
-                }`}
-                onClick={() => { setSelected(item.name); setAmount(String(item.price)); }}
-              >
-                <Icon size={27} />
-                <strong>{item.name}</strong>
-                <strong>${item.price.toLocaleString("en-US")} USD</strong>
-                <span>{item.description}</span>
-              </button>
-            );
-          })}
-        </div>
-      </section>
+      return (
+        <button
+          type="button"
+          key={item.name}
+          className={`investment-type-card ${
+            selected === item.name ? "selected" : ""
+          }`}
+          onClick={() => {
+            setSelected(item.name);
+            setAmount(String(item.min));
+            setError("");
+            setExpandedInvestment(expanded ? "" : item.name);
+          }}
+        >
+          <Icon size={27} />
+          <strong>{item.name}</strong>
+
+          <strong>
+            ${item.min.toLocaleString("en-US")} – $
+            {item.max.toLocaleString("en-US")} USD
+          </strong>
+
+          <span>{item.description}</span>
+
+          <span>{expanded ? "Hide details ▲" : "View details ▼"}</span>
+
+          {expanded && (
+            <div className="investment-details">
+              <p>{item.details}</p>
+              <p>
+                <strong>Minimum:</strong> $
+                {item.min.toLocaleString("en-US")} USD
+              </p>
+              <p>
+                <strong>Maximum:</strong> $
+                {item.max.toLocaleString("en-US")} USD
+              </p>
+              <p>
+                <strong>Investment status:</strong> Request only
+              </p>
+              <p>
+                Returns and investment duration have not been established.
+              </p>
+            </div>
+          )}
+        </button>
+      );
+    })}
+  </div>
+</section>
 
       <section className="investment-form-section">
         <h2>Submit investment request</h2>
@@ -160,10 +240,10 @@ export default function Portfolio() {
           <label>Investment amount (USD)</label>
           <input
             type="number"
-            min="500"
-            step="0.01"
-            max="50000"
-            placeholder="Enter amount in USD (500 - 50000)"
+            min={investmentTypes.find((item) => item.name === selected).min}
+step="0.01"
+max={investmentTypes.find((item) => item.name === selected).max}
+placeholder="Enter amount within the selected investment range"
             value={amount}
             onChange={(e) => setAmount(e.target.value)}
             required

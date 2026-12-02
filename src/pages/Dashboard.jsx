@@ -169,10 +169,6 @@ if (balanceError) {
           </div>
         </header>
 
-        <div className="dashboard-notice">
-          Account request records only. These figures are not a verified
-          wallet balance, available funds or investment returns.
-        </div>
 
         <div className="dashboard-cards">
           <article className="dashboard-card">
