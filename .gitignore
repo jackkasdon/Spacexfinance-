@@ -26,3 +26,8 @@ dist-ssr
 .env
 .env.*
 !.env.example
+
+# Local backups and accidental empty file
+*.backup
+*.balance-backup
+/main

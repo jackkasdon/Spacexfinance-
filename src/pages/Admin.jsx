@@ -23,7 +23,14 @@ const [activityLogs, setActivityLogs] = useState([]);
   const [message, setMessage] = useState("");
   const [admin, setAdmin] = useState(false);
   const [reviewing, setReviewing] = useState("");
-
+  const [users, setUsers] = useState([]);
+  const [userSearch, setUserSearch] = useState("");
+  const [selectedUser, setSelectedUser] = useState(null);
+  const [adjustmentType, setAdjustmentType] = useState("add");
+  const [adjustmentAmount, setAdjustmentAmount] = useState("");
+  const [adjustmentReason, setAdjustmentReason] = useState("");
+  const [adjusting, setAdjusting] = useState(false);
+  const [userBalances, setUserBalances] = useState({});
   async function loadRequests() {
     setError("");
     setMessage("");
@@ -108,10 +115,37 @@ if (activityError) {
 
     setLoading(false);
   }
+  async function loadUsers() {
+    const { data, error } = await supabase.rpc("admin_list_users");
 
+    if (error) {
+      setError(error.message);
+      return;
+    }
+
+    const userList = data || [];
+    setUsers(userList);
+
+    const balanceMap = {};
+
+    for (const user of userList) {
+      const { data: balanceData, error: balanceError } = await supabase
+        .from("account_balances_usd")
+        .select("balance_usd")
+        .eq("user_id", user.user_id)
+        .maybeSingle();
+
+      if (!balanceError) {
+        balanceMap[user.user_id] = Number(balanceData?.balance_usd || 0);
+      }
+    }
+
+    setUserBalances(balanceMap);
+  }
   useEffect(() => {
-    loadRequests();
-  }, []);
+  loadRequests();
+  loadUsers();
+}, []);
 
   async function reviewRequest(type, requestId, status) {
     const note = window.prompt(
@@ -156,7 +190,64 @@ if (activityError) {
 
     setReviewing("");
   }
+  async function handleBalanceAdjustment(e) {
+    e.preventDefault();
 
+    if (!selectedUser) {
+      setError("Please select a user first.");
+      return;
+    }
+
+    const amount = Number(adjustmentAmount);
+
+    if (
+      !Number.isFinite(amount) ||
+      amount < 0 ||
+      (adjustmentType !== "set" && amount <= 0)
+    ) {
+      setError("Enter a valid USD amount.");
+      return;
+    }
+
+    if (!adjustmentReason.trim() || adjustmentReason.trim().length < 5) {
+      setError("Please provide a reason of at least 5 characters.");
+      return;
+    }
+
+    const confirmed = window.confirm(
+      `Confirm ${adjustmentType} adjustment of $${amount.toFixed(2)} for ${selectedUser.email}?`
+    );
+
+    if (!confirmed) return;
+
+    setAdjusting(true);
+    setError("");
+    setMessage("");
+
+    const { data, error } = await supabase.rpc(
+      "admin_adjust_user_balance",
+      {
+        p_user_id: selectedUser.user_id,
+        p_adjustment_type: adjustmentType,
+        p_amount_usd: amount,
+        p_reason: adjustmentReason.trim(),
+      }
+    );
+
+    if (error) {
+      setError(error.message);
+    } else {
+      setMessage(
+        `Balance updated successfully. New recorded balance: $${Number(data.new_balance_usd).toFixed(2)}`
+      );
+
+      setAdjustmentAmount("");
+      setAdjustmentReason("");
+      await loadUsers();
+    }
+
+    setAdjusting(false);
+  }
   async function handleLogout() {
     await supabase.auth.signOut();
     navigate("/login");
@@ -236,7 +327,7 @@ if (activityError) {
         </button>
       </div>
 
-      <section className="admin-deposits">
+        <h2>Deposit requests</h2>  <h2>Deposit requests</h2><section className="admin-deposits">
         <h2>Deposit requests</h2>
 
         {deposits.length === 0 ? (

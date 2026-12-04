@@ -219,9 +219,26 @@ if (
               <p>
                 <strong>Investment status:</strong> Request only
               </p>
-              <p>
-                Returns and investment duration have not been established.
-              </p>
+             <p>
+  <strong>Return rate:</strong> 20% total
+</p>
+<p>
+  <strong>Investment duration:</strong> 3 months
+</p>
+<p>
+  <strong>Estimated profit:</strong> $
+  {(item.min * 0.20).toLocaleString("en-US")} – $
+  {(item.max * 0.20).toLocaleString("en-US")} USD
+</p>
+<p>
+  <strong>Total payout:</strong> $
+  {(item.min * 1.20).toLocaleString("en-US")} – $
+  {(item.max * 1.20).toLocaleString("en-US")} USD
+</p>
+<p>
+  Payout figures are stated projections based on the selected amount
+  and are subject to the platform's actual contractual and financial obligations.
+</p>
             </div>
           )}
         </button>
